@@ -25,10 +25,10 @@ public:
     vect2& operator*=(int num);
 
     // Vector addition / subtraction
-    vect2& operator+=(const vect2& obj);
-    vect2& operator-=(const vect2& obj);
-    vect2 operator+(const vect2& obj) const;
-    vect2 operator-(const vect2& obj) const;
+    vect2& operator+=(const vect2& source);
+    vect2& operator-=(const vect2& source);
+    vect2 operator+(const vect2& source) const;
+    vect2 operator-(const vect2& source) const;
 
     // Increment / Decrement
     vect2& operator++();    // Pre
@@ -37,16 +37,16 @@ public:
     vect2 operator--(int);  // Post
 
     // Comparison
-    bool operator==(const vect2& obj) const;
-    bool operator!=(const vect2& obj) const;
+    bool operator==(const vect2& source) const;
+    bool operator!=(const vect2& source) const;
 
     ~vect2();
 };
 
 // Left-hand scalar multiplication (e.g., 3 * v)
-vect2 operator*(int num, const vect2& obj);
+vect2 operator*(int num, const vect2& source);
 
 // Stream output
-std::ostream& operator<<(std::ostream& os, const vect2& obj);
+std::ostream& operator<<(std::ostream& os, const vect2& source);
 
 #endif

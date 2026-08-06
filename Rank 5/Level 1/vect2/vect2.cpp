@@ -48,28 +48,28 @@ vect2& vect2::operator*=(int num)
     return *this;
 }
 
-vect2& vect2::operator+=(const vect2& obj)
+vect2& vect2::operator+=(const vect2& source)
 {
-    this->x += obj.x;
-    this->y += obj.y;
+    this->x += source.x;
+    this->y += source.y;
     return *this;
 }
 
-vect2& vect2::operator-=(const vect2& obj)
+vect2& vect2::operator-=(const vect2& source)
 {
-    this->x -= obj.x;
-    this->y -= obj.y;
+    this->x -= source.x;
+    this->y -= source.y;
     return *this;
 }
 
-vect2 vect2::operator+(const vect2& obj) const
+vect2 vect2::operator+(const vect2& source) const
 {
-    return vect2(this->x + obj.x, this->y + obj.y);
+    return vect2(this->x + source.x, this->y + source.y);
 }
 
-vect2 vect2::operator-(const vect2& obj) const
+vect2 vect2::operator-(const vect2& source) const
 {
-    return vect2(this->x - obj.x, this->y - obj.y);
+    return vect2(this->x - source.x, this->y - source.y);
 }
 
 vect2& vect2::operator++()
@@ -100,28 +100,26 @@ vect2 vect2::operator--(int)
     return temp;
 }
 
-bool vect2::operator==(const vect2& obj) const
+bool vect2::operator==(const vect2& source) const
 {
-    return (this->x == obj.x) && (this->y == obj.y);
+    return (this->x == source.x) && (this->y == source.y);
 }
 
-bool vect2::operator!=(const vect2& obj) const
+bool vect2::operator!=(const vect2& source) const
 {
-    return !(*this == obj);
+    return !(*this == source);
 }
 
-vect2::~vect2()
-{
-}
+vect2::~vect2() {}
 
 // BUG FIXED: Now uses 'os' instead of 'std::cout'
-std::ostream& operator<<(std::ostream& os, const vect2& obj)
+std::ostream& operator<<(std::ostream& os, const vect2& source)
 {
-    os << "{" << obj[0] << ", " << obj[1] << "}";
+    os << "{" << source[0] << ", " << source[1] << "}";
     return os;
 }
 
-vect2 operator*(int num, const vect2& obj)
+vect2 operator*(int num, const vect2& source)
 {
-    return obj * num;
+    return source * num;
 }
